@@ -1,5 +1,7 @@
 package states;
 
+import MainMenu;
+
 import backend.WeekData;
 
 import flixel.input.keyboard.FlxKey;
@@ -387,7 +389,8 @@ class TitleState extends MusicBeatState
 
 				new FlxTimer().start(1, function(tmr:FlxTimer)
 				{
-					MusicBeatState.switchState(new MainMenuState());
+					// Redireciona para o seu menu customizado (MainMenu) em vez do MainMenuState padrao
+					MusicBeatState.switchState(new MainMenu());
 					closedState = true;
 				});
 				// FlxG.sound.play(Paths.music('titleShoot'), 0.7);
@@ -548,11 +551,11 @@ class TitleState extends MusicBeatState
 				case 13:
 					deleteCoolText();
 				case 14:
-					addMoreText('Friday');
+					addMoreText("Nico's");
 				case 15:
-					addMoreText('Night');
+					addMoreText('Funkbots');
 				case 16:
-					addMoreText('Funkin'); // credTextShit.text += '\nFunkin';
+					addMoreText('Deluxe'); // credTextShit.text += '\nFunkin';
 
 				case 17:
 					skipIntro();
