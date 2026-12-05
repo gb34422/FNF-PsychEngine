@@ -1,0 +1,39 @@
+name: Build Mod
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Haxe
+        uses: haxeflixel/action-setup@v2
+        with:
+      - name: Install Haxelibs
+        run: |
+          haxelib setup C:/haxelib
+          haxelib install lime --quiet
+          haxelib install openfl --quiet
+          haxelib install flixel --quiet
+          haxelib install flixel-addons --quiet
+          haxelib install flixel-ui --quiet
+          haxelib install hscript --quiet
+          # Adicione outras dependências do seu mod aqui, se necessário (ex: haxedoc, hxCodec, etc.)
+          haxelib run lime setup -y
+
+      - name: Compile Project
+        run: haxelib run lime build windows -release
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Build-Windows
+          path: export/release/windows/bin/
