@@ -981,9 +981,7 @@ class MainMenuState extends MusicBeatState
 		var songsList = SECTION_SONGS.get(secName);
 		if (songsList == null || songsList.length == 0)
 		{
-			showToast('Story Mode', 'Section has no songs: ' + secName);
-			selectedSomethin = false;
-			dSpawn.visible = true;
+			failStart('Section has no songs: ' + secName);
 			return;
 		}
 
@@ -1003,7 +1001,13 @@ class MainMenuState extends MusicBeatState
 			if (diffic == null) diffic = '';
 
 			var first = PlayState.storyPlaylist[0].toLowerCase();
-			PlayState.SONG = Song.loadFromJson(first + diffic, first);
+			var song = Song.loadFromJson(first + diffic, first);
+			if (song == null)
+			{
+				failStart('Could not load chart: ' + first + diffic);
+				return;
+			}
+			PlayState.SONG = song;
 			PlayState.campaignScore = 0;
 			PlayState.campaignMisses = 0;
 
@@ -1015,11 +1019,22 @@ class MainMenuState extends MusicBeatState
 		}
 		catch (e:Dynamic)
 		{
+			failStart('Could not start ' + secName);
 			trace('Spawn failed: ' + e);
-			showToast('Error', 'Could not start ' + secName);
-			selectedSomethin = false;
-			dSpawn.visible = true;
 		}
+	}
+
+	// Falha ao iniciar a week: avisa, destrava o menu e fecha o seletor automaticamente
+	function failStart(msg:String)
+	{
+		showToast('Story Mode', msg);
+		selectedSomethin = false;
+		dSpawn.visible = true; // o flicker do Spawn termina com ele escondido
+		dialogFocus = 0;
+		sectionChosen = false;
+		dialogChoice = 1;
+		sfx('cancel', 1);
+		closeDialog();
 	}
 
 	// ---------------- SHADERS ----------------
